@@ -1,5 +1,5 @@
 // Five Lines offline cache. Bump VERSION whenever index.html changes.
-const VERSION = 'five-lines-v1';
+const VERSION = 'five-lines-v2';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
