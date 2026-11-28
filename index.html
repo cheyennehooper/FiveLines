@@ -135,7 +135,8 @@ body.open #panel{transform:none}body.open #scrim{opacity:1;pointer-events:auto}
 const $=s=>document.querySelector(s);
 const ta=$('#ta'),body=document.body;
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
-const DEF={lift:'auto',lines:5,size:'m',font:'serif',forward:true,strict:false,auto:false,hide:false,goal:500,mode:'time',period:15};
+const touch=(()=>{try{return matchMedia('(pointer:coarse)').matches}catch(e){return false}})();
+const DEF={lift:touch?'lift':'auto',lines:5,size:'m',font:'serif',forward:true,strict:false,auto:false,hide:false,goal:500,mode:'time',period:15};
 let S=Object.assign({},DEF,LS.get('fl.set',{}));
 const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const words=t=>{const m=t.trim().match(/\S+/g);return m?m.length:0};
